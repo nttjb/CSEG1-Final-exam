@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battle Realms: Tactics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="background-layer"></div>
+        
+        <div class="container">
+            <div class="header">
+                <h1><i class="fas fa-dragon"></i> Battle Realms</h1>
+                <div class="exam-info">
+                    <span>Tactical RPG Engine v2.0</span>
+                </div>
+            </div>
+
+            <div id="selection-phase" class="game-phase active">
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <h2 style="margin:0; font-family:'Cinzel', serif; color: var(--accent);">Assemble Your Vanguard</h2>
+                    <p style="color: #aaa;">Select 3 Heroes to enter the fray</p>
+                </div>
+                
+                <div class="character-grid">
+                    </div>
+
+                <div class="selection-controls">
+                    <div class="selected-count" style="margin-bottom: 15px; font-size: 1.2em;">
+                        Team: <span id="selection-count" style="color: var(--secondary); font-weight:bold;">0</span> / 3
+                    </div>
+                    <button id="confirm-team-btn" class="action-btn" onclick="confirmTeam()" disabled>
+                        Deploy Team
+                    </button>
+                </div>
+            </div>
+
+            <div id="battle-phase" class="game-phase" style="display: none;">
+                
+                <div class="battle-hud">
+                    <div class="turn-banner">
+                        <span id="turn-text">Battle Start</span>
+                    </div>
+                </div>
+
+                <div class="battle-arena">
+                    <div class="team-container enemy-side">
+                        <div id="enemy-team"></div>
+                    </div>
+                    
+                    <div class="center-field">
+                        </div>
+
+                    <div class="team-container player-side">
+                        <div id="player-team"></div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <div class="action-info">
+                        <span id="selected-char-name">Select a hero...</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="skill-btn" id="btn-attack" onclick="handleAction('attack')" disabled>
+                            <div class="icon"><i class="fas fa-sword"></i></div>
+                            <span>Attack</span>
+                        </button>
+                        <button class="skill-btn" id="btn-special" onclick="handleAction('special')" disabled>
+                            <div class="icon"><i class="fas fa-star"></i></div>
+                            <span>Special</span>
+                        </button>
+                        <button class="skill-btn" id="btn-heal" onclick="handleAction('heal')" disabled>
+                            <div class="icon"><i class="fas fa-heart"></i></div>
+                            <span>Heal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="battle-log-overlay">
+                    <div class="log-header" onclick="toggleLog()">Battle Log <i class="fas fa-scroll"></i></div>
+                    <div class="log-content" id="battle-log"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="game-result">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 id="result-title">Victory!</h1>
+                </div>
+                <div class="modal-body">
+                    <p id="result-message">The enemy has been vanquished.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn" onclick="location.reload()">
+                        <i class="fas fa-redo"></i> Play Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
